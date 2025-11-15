@@ -1,0 +1,27 @@
+require "bundler/gem_tasks"
+require "rspec/core/rake_task"
+
+RSpec::Core::RakeTask.new(:spec)
+
+task default: :spec
+
+desc "Сборка gem-пакета"
+task :build do
+  sh "gem build databases.gemspec"
+end
+
+desc "Установка gem-пакета локально"
+task :install => :build do
+  sh "gem install databases-#{Databases::VERSION}.gem"
+end
+
+desc "Публикация gem-пакета"
+task :release => :build do
+  sh "gem push databases-#{Databases::VERSION}.gem"
+end
+
+desc "Запуск тестов"
+task :test do
+  ruby "spec/connections_test.rb"
+  ruby "spec/student_list_db_test.rb"
+end
